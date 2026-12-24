@@ -86,8 +86,7 @@ $env:QA_DB_PASSWORD = "qa_tester"
 ### `logs` - парсинг логов
 
 ```bash
-java -jar target/qa_tools-1.0.0.jar logs examples/unity.log --top 10
-java -jar target/qa_tools-1.0.0.jar logs examples/unreal.log --top 5
+java -jar target/qa_tools-1.0.0.jar logs sample.log --top 10
 ```
 
 Вывод: число ошибок, число уникальных типов, топ типов по частоте с примерами сообщений.
@@ -134,7 +133,7 @@ java -jar target/qa_tools-1.0.0.jar build path/to/build.zip --build-id 2 --updat
 ### `runs` - сравнение прогонов
 
 ```bash
-java -jar target/qa_tools-1.0.0.jar runs examples/prev.json examples/curr.json --output diff.json
+java -jar target/qa_tools-1.0.0.jar runs runs_results/prev_run.json runs_results/curr_run.json --output diff.json
 java -jar target/qa_tools-1.0.0.jar runs --from-db --prev-build 1 --curr-build 2 --output diff.json
 ```
 
@@ -144,8 +143,7 @@ java -jar target/qa_tools-1.0.0.jar runs --from-db --prev-build 1 --curr-build 2
 ### `report` - формирование отчёта
 
 ```bash
-java -jar target/qa_tools-1.0.0.jar report examples/prev.json examples/defects.json \
-  --output reports/report.json --project "Game X" --build "1.0.1"
+java -jar target/qa_tools-1.0.0.jar report runs_results/prev_run.json found_defects/defects.json --output reports/report.json --project "Game X" --build "1.0.1"
 java -jar target/qa_tools-1.0.0.jar report --from-db --build-id 2 --output reports/report.json
 ```
 
@@ -169,8 +167,7 @@ psql -d qa_tools -f db/seed.sql
 psql -d qa_tools -f db/seed_demo.sql
 
 # 2. Данные
-java -jar target/qa_tools-1.0.0.jar data --count 10 --seed 42 \
-  --output generated_data/test_data.json --save-to-db --test-case-id 1
+java -jar target/qa_tools-1.0.0.jar data --count 10 --seed 42 --output generated_data/test_data.json --save-to-db --test-case-id 1
 
 # 3. Сборка
 java -jar target/qa_tools-1.0.0.jar build artifacts/build_1.0.1.zip --build-id 2 --update-status
